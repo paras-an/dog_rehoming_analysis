@@ -74,10 +74,15 @@ section button{padding:6px 10px;font-size:12px}
 .highlight{padding:12px 15px;background:#edf6ff;border-radius:14px;color:#224674;font-size:14px}
 details{padding:11px 0;border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:650;font-size:14px}
-footer{display:flex;padding:22px 0 30px}
+footer{display:flex;flex-wrap:wrap;padding:22px 0 30px}
 @media(max-width:1100px){section,.wide,.side{grid-column:span 6}#profile{grid-column:span 12;display:grid;grid-template-columns:1fr 1.3fr 1fr;align-items:center;gap:20px}.profile{margin:0}.hero{gap:20px}.gallery{padding:12px}.dogs b{font-size:14px}.ring{max-width:110px}}
 @media(max-width:850px){.hero{grid-template-columns:1fr}.lead{max-width:none}nav .switch{display:none}nav{display:flex}#profile{display:block}.profile{margin:14px 0}.wrap{width:calc(100% - 30px)}section{padding:16px}.stats{gap:9%}}
 @media(max-width:700px){section,.wide,.side{grid-column:span 12}.hero{margin-top:27px}.dogs b{font-size:12px}.dogs span:last-child{font-size:11px}.gallery{padding:10px 5px 6px}.gallery h2{font-size:16px}.gallery small{font-size:11px}.dogs{gap:1px}.portrait{width:100%}.stats small{font-size:12px}.row{flex-wrap:wrap}.stats{justify-content:space-between;gap:6px}footer{flex-wrap:wrap}.labels{font-size:12px}}
+
+.technologies{display:flex;flex-wrap:wrap;align-items:center;gap:8px 25px;width:100%;border-top:1px solid var(--line);padding:16px 0 10px;font-size:13px}
+.technologies div{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.technologies strong{font-weight:650;color:var(--ink)}
+.technologies b{font-weight:600;background:#ffffffb5;color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:3px 10px}
 </style>
 <!--
 Copyright 2021 The Urbanist Project Authors (https://github.com/coreyhu/Urbanist)
@@ -191,7 +196,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <details open><summary>How did 1,320 records become 1,302?</summary><p class="note">Nine records lacked a known wait, six lacked a breed and three had negative waits. Zero-week stays were retained.</p></details>
 <details><summary>How should I read the intervals?</summary><p class="note">Each mean has a 95% t interval. Pairwise comparisons use Welch intervals because group sizes and variances differ. The intervals assume independent dogs and apply to each comparison separately. The median view shows the middle half of observed waits.</p></details>
 <details><summary>What does the benchmark tell us?</summary><p class="note">The study supplied a 27-week reference. Every mean interval falls below it. Age profiles differ across breeds, and these records cannot establish whether breed caused a longer wait.</p></details></section></main>
-<footer class="wrap"><span>Analysis and dashboard by Paras Yadav · R</span><a href="#top">Back to top ↑</a></footer>
+<footer class="wrap">
+  <div class="technologies">
+    <div><strong>Analysis</strong><b>R</b></div>
+    <div><strong>Dashboard</strong><b>HTML</b><b>CSS</b><b>JavaScript</b></div>
+    <div><strong>Dashboard build</strong><b>Python</b></div>
+  </div>
+  <span>Analysis and dashboard by Paras Yadav</span><a href="#top">Back to top ↑</a></footer>
 <script type="application/json" id="data">{"breeds": [{"n": 78.0, "mean": 20.474358974359, "lower": 17.7972997846138, "upper": 23.1514181641042, "median": 18.0, "q1": 11.25, "q3": 28.75, "sd": 11.8734937352008, "health": 52.9102564102564, "puppy": 0.0641025641025641, "bin0": 14.0, "bin10": 29.0, "bin20": 19.0, "bin30": 9.0, "bin40": 7.0, "name": "Border Collie"}, {"n": 515.0, "mean": 16.8194174757282, "lower": 15.8804350183518, "upper": 17.7583999331045, "median": 14.0, "q1": 9.0, "q3": 23.0, "sd": 10.8464885947067, "health": 54.7359223300971, "puppy": 0.133980582524272, "bin0": 146.0, "bin10": 189.0, "bin20": 120.0, "bin30": 37.0, "bin40": 23.0, "name": "Greyhound"}, {"n": 709.0, "mean": 18.966149506347, "lower": 18.2663441208905, "upper": 19.6659548918035, "median": 17.0, "q1": 12.0, "q3": 25.0, "sd": 9.49094034175943, "health": 52.5768688293371, "puppy": 0.0126939351198872, "bin0": 117.0, "bin10": 302.0, "bin20": 192.0, "bin30": 77.0, "bin40": 21.0, "name": "Mixed Breed"}], "pairs": [{"first": "Border Collie", "second": "Greyhound", "estimate": 3.65494149863082, "lower": 0.823227348428384, "upper": 6.48665564883325}, {"first": "Border Collie", "second": "Mixed Breed", "estimate": 1.508209468012, "lower": -1.25575752661998, "upper": 4.27217646264399}, {"first": "Greyhound", "second": "Mixed Breed", "estimate": -2.14673203061881, "lower": -3.31671206956995, "upper": -0.976751991667675}], "cleaning": {"initial": 1320.0, "unknown_time": 9.0, "unknown_breed": 6.0, "negative_time": 3.0, "retained": 1302.0}}</script>
 <script>
 const el = id => document.getElementById(id);

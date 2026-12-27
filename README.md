@@ -4,6 +4,10 @@ How long did dogs wait to be rehomed? This individual R project compares three b
 
 [Open interactive dashboard](https://paras-an.github.io/dog_rehoming_analysis/) | [Portfolio report](docs/Dog_Rehoming_Report.pdf)
 
+**Analysis and tools** · Base R for statistical analysis and Python for embedding aggregate results in the dashboard.
+
+**Interactive dashboard** · HTML for structure, CSS for layout and styling, and JavaScript for charts and filters.
+
 ![Dog rehoming dashboard with breed comparisons](docs/preview.png)
 
 | Breed | Dogs | Mean wait | 95% confidence interval | Median |
