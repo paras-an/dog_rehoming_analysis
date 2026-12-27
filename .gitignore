@@ -1,0 +1,8 @@
+*.RData
+*.rda
+*.rds
+.Rhistory
+.Rapp.history
+.DS_Store
+data/
+__pycache__/
